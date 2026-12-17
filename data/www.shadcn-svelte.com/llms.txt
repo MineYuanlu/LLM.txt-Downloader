@@ -10,7 +10,7 @@
 - [components.json](../shadcn-svelte.com/docs/components-json.md): Configuration for your project.
 - [JavaScript](../shadcn-svelte.com/docs/javascript.md): How to use shadcn-svelte with JavaScript.
 - [Legacy Docs](../shadcn-svelte.com/docs/legacy.md): View the legacy docs for shadcn-svelte and Tailwind v3.
-- [Theming](../shadcn-svelte.com/docs/theming.md): Use CSS Variables to customize the look and feel of your application.
+- [Theming](../shadcn-svelte.com/docs/theming.md): Using CSS variables and theme tokens.
 
 ## Installation
 

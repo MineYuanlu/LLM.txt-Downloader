@@ -75,6 +75,29 @@ bun x astro add tailwind
 
 Answer `Yes` to all the question prompted by the CLI when installing TailwindCSS.
 
+### [Troubleshoot Svelte library imports](astro.md#troubleshoot-svelte-library-imports)
+
+The Svelte integration normally handles Svelte library dependencies automatically. If your Astro build reports `ERR_UNKNOWN_FILE_EXTENSION` for a `.svelte` file from a dependency, add that package to `vite.resolve.noExternal` in your `astro.config.mjs`. For example:
+
+astro.config.mjs
+
+```js
+import { defineConfig } from "astro/config";
+import svelte from "@astrojs/svelte";
+import tailwindcss from "@tailwindcss/vite";
+export default defineConfig({
+  integrations: [svelte()],
+  vite: {
+    plugins: [tailwindcss()],
+    resolve: {
+      noExternal: ["@lucide/svelte", "bits-ui", "runed", "svelte-toolbelt"],
+    },
+  },
+});
+```
+
+Keep your existing integrations and Vite plugins. Add only the dependencies named in the error; the list above covers common shadcn-svelte dependencies. Astro 6 and later use Vite environments for rendering, so use `vite.resolve.noExternal` for this workaround.
+
 ### [Import the global CSS file](astro.md#import-the-global-css-file)
 
 Import the `global.css` file in the `src/pages/index.astro` file:
